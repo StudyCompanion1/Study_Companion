@@ -30,9 +30,6 @@ type ChatSize = {
 
 // Constants
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_URL ?? 'http://localhost:8000'
-
 const MAX_FILES = 5
 const MAX_FILE_SIZE = 25 * 1024 * 1024
 const MAX_TOTAL_FILE_SIZE = 25 * 1024 * 1024
@@ -354,7 +351,7 @@ export default function Chatbot() {
     }
 
     try {
-      const response = await fetch(`${API_BASE_URL}/api/chat`, {
+      const response = await fetch('/api/chat', {
         method: 'POST',
         credentials: 'include',
         body: formData,
