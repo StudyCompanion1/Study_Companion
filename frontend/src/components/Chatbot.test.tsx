@@ -107,7 +107,7 @@ describe('Chatbot', () => {
 
     const [url, options] = fetchMock.mock.calls[0]
 
-    expect(url).toBe('http://localhost:8000/api/chat')
+    expect(url).toBe('/api/chat')
     expect(options.method).toBe('POST')
     expect(options.credentials).toBe('include')
 
