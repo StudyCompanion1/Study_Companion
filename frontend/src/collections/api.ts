@@ -18,10 +18,10 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`/api/collections${path}`, { cache: 'no-store', ...init })
   if (!response.ok) {
     // For Guests: A guest at their collection limit gets a 403
-    const message = 
-      response.status === 403 ? errorMessage(await response.json().catch(() => null)) : 'The collections request failed.' 
-    throw new ApiError(response.status, 'The collections request failed.')
-  }  
+    const message =
+      response.status === 403 ? errorMessage(await response.json().catch(() => null)) : 'The collections request failed.'
+    throw new ApiError(response.status, message)
+  }
   return response.json() as Promise<T>
 }
 
